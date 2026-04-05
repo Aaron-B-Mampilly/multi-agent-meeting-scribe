@@ -1,0 +1,49 @@
+Q3 Product Roadmap Review Meeting
+Date: 2024-01-15
+Attendees: Sarah Chen (PM), James Okonkwo (Engineering Lead), Lisa Park (Design), Marcus Webb (Sales Lead), Rachel Torres (Legal)
+
+---
+
+[09:02] Sarah Chen: Good morning everyone. Let's get started with the Q3 roadmap review. We have about 90 minutes. James, can you kick us off with the engineering update?
+
+[09:04] James Okonkwo: Sure. So the API refactor is 80% done. We should complete it by end of next week — January 26th. However, we need one more code review cycle before we can merge. Marcus, I'll need you to sign off on the API changes from the sales side since it affects the partner integrations you were discussing.
+
+[09:06] Marcus Webb: Got it. I'll review the API changes and provide feedback by Wednesday January 17th.
+
+[09:08] Sarah Chen: Great. Lisa, how is the new onboarding flow?
+
+[09:09] Lisa Park: The designs are done. I need Marcus's team to test the new partner onboarding screens before we finalize. Can we schedule user testing for the week of January 22nd?
+
+[09:11] Marcus Webb: I'll coordinate with the enterprise clients and confirm 3 testers. I'll send you the names by Friday January 19th.
+
+[09:13] Sarah Chen: Perfect. Rachel, the legal team raised some flags about GDPR compliance on the new data export feature. What's the status?
+
+[09:15] Rachel Torres: We identified two issues. First, users must be able to request complete data deletion within 30 days — our current implementation takes 45 days. Second, we need explicit consent checkboxes before any third-party data sharing. I need engineering to fix both before the Q3 launch. James, can you prioritize these?
+
+[09:17] James Okonkwo: Absolutely. I'll create tickets for both GDPR fixes today and assign them to the compliance sub-team. We'll have a patch ready for review by January 24th.
+
+[09:19] Rachel Torres: Good. Also, our vendor contracts with three analytics providers expire on March 1st. I'll renew those but need budget approval from finance first. Marcus, can you confirm the projected revenue increase from the new features so I can justify the spend?
+
+[09:21] Marcus Webb: I'll prepare a revenue projection document by January 22nd and send it to you and Sarah.
+
+[09:23] Sarah Chen: Excellent. One more item — we committed in last quarter's board meeting that we'd launch the enterprise SSO feature by February 15th. James, is that still on track?
+
+[09:25] James Okonkwo: It's at risk. We have a dependency on the Auth0 integration which is blocked waiting for their team to update their webhook spec. I've emailed them twice. I'll escalate to their account manager today and push for a response by January 19th. If we don't hear back by then, we may need to consider an alternative solution.
+
+[09:27] Sarah Chen: Understood. Please send me a written summary of the SSO blocker situation by end of day today so I can update the board.
+
+[09:28] James Okonkwo: Will do.
+
+[09:29] Sarah Chen: Great work everyone. To summarize action items:
+- Marcus reviews API changes by Wednesday the 17th
+- Marcus confirms user testers by Friday the 19th
+- James creates GDPR compliance tickets today
+- James delivers GDPR patch for review by January 24th
+- Marcus prepares revenue projection by January 22nd
+- Rachel renews vendor contracts after budget approval
+- James escalates Auth0 blocker today
+- James sends SSO blocker summary to Sarah by EOD today
+
+Let's reconvene next Monday. Thanks everyone.
+
+[09:31] — Meeting ended —
