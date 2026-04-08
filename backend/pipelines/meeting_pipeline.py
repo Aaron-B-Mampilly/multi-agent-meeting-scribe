@@ -119,8 +119,25 @@ async def run_pipeline(transcript: str, session_id: str, session_name: str) -> P
         # ── Step 5: Compliance ───────────────────────────────────────────────
         update_status(session_id, "compliance")
         compliance_output = await compliance.run(verified, policy_chunks)
-        compliance_results = compliance_output.get("compliance_results", verified)
-        total_flags = compliance_output.get("total_flags", 0)
+        
+        # LLMs may only return flagged items or empty list. Merge safely with verified items.
+        returned_flags = compliance_output.get("compliance_results", [])
+        if not isinstance(returned_flags, list):
+            returned_flags = []
+            
+        compliance_dict = {f.get("task", ""): f for f in returned_flags if isinstance(f, dict) and f.get("task")}
+        
+        compliance_results = []
+        for v_item in verified:
+            task_str = v_item.get("task", "")
+            if task_str in compliance_dict:
+                merged = {**v_item, **compliance_dict[task_str]}
+            else:
+                merged = {**v_item, "compliant": True, "flag": None, "policy_reference": None, "severity": "none"}
+            compliance_results.append(merged)
+
+        total_flags = compliance_output.get("total_flags", sum(1 for i in compliance_results if not i.get("compliant", True)))
+        
         audit.append(AuditEntry(
             agent="compliance",
             timestamp=datetime.utcnow(),
@@ -147,7 +164,7 @@ async def run_pipeline(transcript: str, session_id: str, session_name: str) -> P
         email_text = await email_agent.run(
             coord_output.get("meeting_summary", ""),
             compliance_results,
-            compliance_results,
+            [item for item in compliance_results if not item.get("compliant", True)],
             coord_output.get("speaker_list", []),
         )
         audit.append(AuditEntry(

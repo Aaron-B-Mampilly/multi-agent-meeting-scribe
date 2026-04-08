@@ -37,8 +37,8 @@ class PolicyFlag(BaseModel):
 class Contradiction(BaseModel):
     contradiction_id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     current_task: str
-    conflicting_session_id: str
-    conflicting_task: str
+    conflicting_session_id: Optional[str] = None
+    conflicting_task: Optional[str] = None
     explanation: str
 
 
