@@ -87,4 +87,8 @@ export const runBertScore = (sessionId, referenceSummary) =>
 
 export const getMetrics = (sessionId) => api.get(`/eval/metrics/${sessionId}`);
 
+// ── Chat ─────────────────────────────────────────────────────
+export const chatWithMeeting = (fileId, message, history) =>
+  api.post('/chat/ask', { file_id: fileId, message, history });
+
 export default api;

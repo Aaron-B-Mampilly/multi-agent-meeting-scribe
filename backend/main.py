@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.routers import health, upload, pipeline, results, history, eval as eval_router
+from backend.routers import health, upload, pipeline, results, history, eval as eval_router, chat
 from backend.config import BACKEND_PORT
 
 
@@ -52,6 +52,7 @@ app.include_router(pipeline.router)
 app.include_router(results.router)
 app.include_router(history.router)
 app.include_router(eval_router.router)
+app.include_router(chat.router)
 
 
 @app.get("/")

@@ -120,3 +120,20 @@ class DocumentMeta(BaseModel):
     doc_type: str
     uploaded_at: datetime
     chunk_count: int
+
+
+class ChatMessage(BaseModel):
+    role: str
+    content: str
+
+
+class ChatRequest(BaseModel):
+    file_id: str
+    message: str
+    history: List[ChatMessage] = []
+
+
+class ChatResponse(BaseModel):
+    answer: str
+    sources: List[str]
+

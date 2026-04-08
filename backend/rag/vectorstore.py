@@ -93,6 +93,31 @@ def _query_collection(collection_name: str, query_texts: List[str], n_results: i
         return []
 
 
+async def query_transcript(file_id: str, query_text: str, n_results: int = 5) -> List[str]:
+    """Query explicitly within a single transcript by file_id."""
+    loop = asyncio.get_event_loop()
+    embedder = get_embedder()
+    query_embeddings = await loop.run_in_executor(None, embedder.embed_documents, [query_text])
+    
+    collection = get_collection("transcripts")
+    try:
+        results = await loop.run_in_executor(
+            None,
+            lambda: collection.query(
+                query_embeddings=query_embeddings,
+                where={"file_id": file_id},
+                n_results=n_results,
+                include=["documents"]
+            )
+        )
+        docs: List[str] = []
+        for doc_list in results.get("documents", []):
+            docs.extend(doc_list or [])
+        return docs
+    except Exception:
+        return []
+
+
 async def query(
     action_items: List[Any],
     collection: str,

@@ -220,3 +220,26 @@ Attendees: {speaker_list}
 
 Return subject line first, then email body. No JSON. No markdown formatting.
 """
+
+CHAT_PROMPT = """
+You are a helpful AI assistant answering a user's question about a specific meeting.
+You have been provided with excerpts (chunks) from the meeting transcript that may contain the answer.
+
+Answer the question grounded ONLY in the context provided. If the context does not contain the answer, say "I couldn't find an answer to that in the meeting transcript." Do not invent information.
+
+Output JSON:
+{{
+  "answer": "your detailed answer here, synthesizing the context",
+  "sources": ["quote or summary of the specific chunk used"]
+}}
+
+Chat History:
+{history}
+
+User Question: {question}
+
+Context Chunks from Transcript:
+{context_chunks}
+
+Return only valid JSON. No explanation. No markdown.
+"""
