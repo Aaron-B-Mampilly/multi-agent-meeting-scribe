@@ -9,6 +9,7 @@ import AuditTrail from '../components/AuditTrail';
 import ContradictionPanel from '../components/ContradictionPanel';
 import MetricCards from '../components/MetricCards';
 import MeetingChat from '../components/MeetingChat';
+import SentimentPanel from '../components/SentimentPanel';
 import { toast } from '../components/Toast';
 import {
   runPipeline,
@@ -24,6 +25,7 @@ const TABS = [
   { label: 'Contradictions', icon: '⚡' },
   { label: 'Audit Log', icon: '📋' },
   { label: 'Chat', icon: '💬' },
+  { label: 'Sentiment', icon: '🎭' },
 ];
 
 const STEPS = ['Upload', 'Configure', 'Run', 'Results'];
@@ -380,6 +382,7 @@ export default function Dashboard() {
                   {activeTab === 3 && <ContradictionPanel contradictions={results.contradictions} />}
                   {activeTab === 4 && <AuditTrail entries={results.audit_trail} />}
                   {activeTab === 5 && <MeetingChat fileId={transcriptMeta?.file_id} />}
+                  {activeTab === 6 && <SentimentPanel sentiments={results.speaker_sentiments} />}
                 </div>
               </>
             ) : (

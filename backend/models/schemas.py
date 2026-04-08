@@ -49,6 +49,13 @@ class AuditEntry(BaseModel):
     detail: str
 
 
+class SpeakerSentiment(BaseModel):
+    speaker: str
+    excitement: int
+    tension: int
+    summary: str
+
+
 class PipelineResult(BaseModel):
     session_id: str
     session_name: str
@@ -58,6 +65,7 @@ class PipelineResult(BaseModel):
     contradictions: List[Contradiction]
     email_draft: str
     audit_trail: List[AuditEntry]
+    speaker_sentiments: List[SpeakerSentiment] = []
 
 
 class UploadResponse(BaseModel):

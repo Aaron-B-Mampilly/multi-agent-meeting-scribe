@@ -16,6 +16,7 @@ from backend.agents import (
     compliance,
     contradiction as contradiction_agent,
     email_agent,
+    sentiment,
 )
 from backend.rag import vectorstore
 from backend.models.schemas import AuditEntry, Contradiction, PipelineResult, PolicyFlag
@@ -27,7 +28,7 @@ from backend.models.schemas import AuditEntry, Contradiction, PipelineResult, Po
 PIPELINE_STATUSES: Dict[str, Dict[str, Any]] = {}
 PIPELINE_RESULTS: Dict[str, Optional[PipelineResult]] = {}
 
-AGENT_ORDER = ["coordinator", "extraction", "retrieval", "reflection", "compliance", "email"]
+AGENT_ORDER = ["coordinator", "sentiment", "extraction", "retrieval", "reflection", "compliance", "email"]
 
 
 def _agent_index(name: str) -> int:
@@ -76,6 +77,17 @@ async def run_pipeline(transcript: str, session_id: str, session_name: str) -> P
             timestamp=datetime.utcnow(),
             action="decomposed",
             detail=coord_output.get("meeting_summary", ""),
+        ))
+
+        # ── Step 1.5: Sentiment ──────────────────────────────────────────────
+        update_status(session_id, "sentiment")
+        sentiment_output = await sentiment.run(transcript)
+        speaker_sentiments = sentiment_output.get("speaker_sentiments", [])
+        audit.append(AuditEntry(
+            agent="sentiment",
+            timestamp=datetime.utcnow(),
+            action="analyzed",
+            detail=f"Analyzed sentiment for {len(speaker_sentiments)} speakers",
         ))
 
         # ── Step 2: Extraction ───────────────────────────────────────────────
@@ -220,6 +232,7 @@ async def run_pipeline(transcript: str, session_id: str, session_name: str) -> P
             contradictions=contradictions,
             email_draft=email_text,
             audit_trail=audit,
+            speaker_sentiments=speaker_sentiments,
         )
 
         PIPELINE_RESULTS[session_id] = result

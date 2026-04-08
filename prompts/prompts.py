@@ -243,3 +243,28 @@ Context Chunks from Transcript:
 
 Return only valid JSON. No explanation. No markdown.
 """
+
+SENTIMENT_PROMPT = """
+You are the Sentiment Analysis Agent in a meeting intelligence system.
+Analyze the provided meeting transcript to determine the sentiment for each speaker explicitly mentioned or inferred from the dialogue.
+
+Focus directly on identifying points of "tension" and "excitement". Give a score from 1-10 for each where 1 is none and 10 is very high.
+You MUST output a valid JSON array of objects representing each speaker's sentiment.
+
+Output JSON:
+{{
+  "speaker_sentiments": [
+    {{
+      "speaker": "Speaker Name",
+      "excitement": 7,
+      "tension": 3,
+      "summary": "Brief 1-sentence explanation of their overall tone and participation."
+    }}
+  ]
+}}
+
+Transcript:
+{transcript}
+
+Return ONLY valid JSON. No explanation. No markdown block backticks.
+"""
