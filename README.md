@@ -10,7 +10,7 @@
 
 | Feature | Description |
 |---|---|
-| 🧠 **6-Agent Pipeline** | Coordinator → Extraction → Retrieval → Reflection → Compliance → Email |
+| 🧠 **9-Agent Pipeline** | Coordinator → Extraction → Retrieval → Reflection → Compliance → Email |
 | 📋 **Action Item Extraction** | Every commitment, decision, and task with owner, deadline, and confidence score |
 | 🔍 **RAG Context Enrichment** | Cross-references uploaded policy docs and reports via ChromaDB |
 | 🪞 **Reflection Agent** | Catches hallucinations and wrong owner assignments before output |
